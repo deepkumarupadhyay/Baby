@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Aradhya 💖 — A Love Letter From Deep</title>
+  <meta name="description" content="A romantic birthday surprise made with every ounce of love, just for Aradhya." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- SCROLL PROGRESS BAR -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- CURSOR GLOW -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- PARTICLES CANVAS -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- ROSE PETAL LAYER -->
+  <div class="rose-petals" id="rosePetals"></div>
+
+  <!-- MUSIC TOGGLE -->
+  <button class="music-toggle" id="musicToggle" title="Play/Pause Music">
+    <div class="music-icon">
+      <span class="music-bar" style="--d:0.1s"></span>
+      <span class="music-bar" style="--d:0.2s"></span>
+      <span class="music-bar" style="--d:0.3s"></span>
+      <span class="music-bar" style="--d:0.15s"></span>
+      <span class="music-bar" style="--d:0.25s"></span>
+    </div>
+    <span class="music-label">Music</span>
+  </button>
+
+  <!-- ==================== INTRO SCREEN ==================== -->
+  <section id="intro" class="intro-screen">
+    <div class="intro-particles"></div>
+    <div class="intro-glow-orb orb-1"></div>
+    <div class="intro-glow-orb orb-2"></div>
+    <div class="intro-content">
+      <div class="intro-pre-text">💌 Deep has a surprise for you…</div>
+      <div class="intro-headline">
+        <span class="intro-word" style="--i:1">For</span>
+        <span class="intro-word" style="--i:2">the</span>
+        <span class="intro-word" style="--i:3">most</span>
+        <span class="intro-word golden" style="--i:4">beautiful</span>
+        <span class="intro-word" style="--i:5">girl</span>
+        <span class="intro-word" style="--i:6">in</span>
+        <span class="intro-word" style="--i:7">my</span>
+        <span class="intro-word golden" style="--i:8">world…</span>
+      </div>
+      <div class="intro-name-reveal">
+        <span class="intro-name-char" style="--ci:1">A</span><span class="intro-name-char" style="--ci:2">r</span><span
+          class="intro-name-char" style="--ci:3">a</span><span class="intro-name-char" style="--ci:4">d</span><span
+          class="intro-name-char" style="--ci:5">h</span><span class="intro-name-char" style="--ci:6">y</span><span
+          class="intro-name-char" style="--ci:7">a</span><span class="intro-name-char heart-char" style="--ci:8">
+          💖</span>
+      </div>
+      <div class="intro-sub">Close your eyes, feel the love, and open your heart.</div>
+      <button class="intro-btn" id="startBtn" onclick="startExperience()">
+        <span class="btn-text">Open Your Surprise 💖</span>
+        <div class="btn-ripple"></div>
+      </button>
+    </div>
+    <div class="intro-floating-hearts">
+      <div class="fheart" style="--x:8%;--d:0s;--s:1.2">💖</div>
+      <div class="fheart" style="--x:22%;--d:0.5s;--s:0.8">🌹</div>
+      <div class="fheart" style="--x:38%;--d:1s;--s:1">💕</div>
+      <div class="fheart" style="--x:55%;--d:0.3s;--s:0.9">✨</div>
+      <div class="fheart" style="--x:68%;--d:0.8s;--s:1.1">💖</div>
+      <div class="fheart" style="--x:78%;--d:1.5s;--s:0.7">🌸</div>
+      <div class="fheart" style="--x:88%;--d:2s;--s:0.85">💕</div>
+      <div class="fheart" style="--x:92%;--d:0.6s;--s:1.3">🌹</div>
+      <div class="fheart" style="--x:45%;--d:1.2s;--s:1.0">💝</div>
+      <div class="fheart" style="--x:15%;--d:2.5s;--s:0.75">✨</div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN SITE ==================== -->
+  <div id="mainSite" class="main-site hidden">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="hero" class="hero-section">
+      <div class="hero-bg-video">
+        <div class="hero-aurora"></div>
+        <div class="hero-stars"></div>
+        <div class="hero-nebula"></div>
+      </div>
+      <div class="hero-balloons">
+        <div class="balloon" style="--bc:#ff6b9d;--x:4%;--d:0s">
+          <div class="balloon-body"></div>
+          <div class="balloon-string"></div>
+        </div>
+        <div class="balloon" style="--bc:#c084fc;--x:12%;--d:0.8s">
+          <div class="balloon-body"></div>
+          <div class="balloon-string"></div>
+        </div>
+        <div class="balloon" style="--bc:#fbbf24;--x:22%;--d:1.6s">
+          <div class="balloon-body"></div>
+          <div class="balloon-string"></div>
+        </div>
+        <div class="balloon" style="--bc:#f472b6;--x:75%;--d:0.4s">
+          <div class="balloon-body"></div>
+          <div class="balloon-string"></div>
+        </div>
+        <div class="balloon" style="--bc:#a78bfa;--x:83%;--d:1.2s">
+          <div class="balloon-body"></div>
+          <div class="balloon-string"></div>
+        </div>
+        <div class="balloon" style="--bc:#fb7185;--x:92%;--d:2.0s">
+          <div class="balloon-body"></div>
+          <div class="balloon-string"></div>
+        </div>
+        <div class="balloon" style="--bc:#e879f9;--x:50%;--d:1.8s">
+          <div class="balloon-body"></div>
+          <div class="balloon-string"></div>
+        </div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge reveal-up" data-delay="0">💖 3rd May — A Day The World Got Its Sunshine 💖</div>
+        <h1 class="hero-title">
+          <span class="ht-happy reveal-text" data-delay="200">Happy</span>
+          <span class="ht-birthday reveal-text" data-delay="450">Birthday</span>
+          <span class="ht-name reveal-text golden-shimmer" data-delay="800">Aradhya</span>
+        </h1>
+        <p class="hero-subtitle reveal-up" data-delay="1100">
+          My love, my calm, my sunshine — today is entirely, beautifully yours. 🌸
+        </p>
+        <div class="hero-quote reveal-up" data-delay="1350">
+          <span class="hero-quote-mark">"</span>
+          You are the reason every day feels worth it.
+          <span class="hero-quote-mark">"</span>
+          <div class="hero-quote-from">— Deep 💕</div>
+        </div>
+        <div class="hero-actions reveal-up" data-delay="1600">
+          <button class="btn-primary glow-btn" onclick="celebrateNow()">
+            <span>🎉 Celebrate Now</span>
+          </button>
+          <a href="#message" class="btn-ghost scroll-link">
+            <span>Read My Letter 💌</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-scroll-hint">
+        <div class="scroll-arrow"></div>
+        <span>Scroll to explore</span>
+      </div>
+    </section>
+
+    <!-- ==================== LOVE LETTER SECTION ==================== -->
+    <section id="message" class="love-letter-section scroll-reveal-section">
+      <div class="section-deco-top"></div>
+      <div class="container">
+        <div class="section-label reveal-up">💌 A Letter Written Just For You</div>
+        <div class="letter-envelope" id="letterEnvelope" onclick="openLetter()">
+          <div class="envelope-body">
+            <div class="envelope-flap"></div>
+            <div class="envelope-content">
+              <div class="envelope-heart">💖</div>
+              <p class="envelope-hint">Tap to open your letter, Aradhya</p>
+            </div>
+          </div>
+        </div>
+        <div class="letter-paper" id="letterPaper">
+          <div class="letter-header">
+            <span class="letter-date">3rd May — Written with every heartbeat 💕</span>
+          </div>
+          <div class="letter-body">
+            <p class="letter-line" data-delay="0">My dearest Aradhya,</p>
+            <p class="letter-line" data-delay="250">Happy Birthday, my love. Today is the day you were born — and I
+              honestly don't know how the world existed before you. You stepped into my life and quietly made everything
+              make sense.</p>
+            <p class="letter-line" data-delay="500">You once told me — <em>"I trust you."</em> Do you know how much
+              weight those words carry? How much they mean? That trust is the most precious thing anyone has ever given
+              me. I promise to be worthy of it, always.</p>
+            <p class="letter-line" data-delay="750">You said <em>"I know I'm enough"</em> — and you are so, so much more
+              than enough. You are everything. In all our thousands of conversations, through every laugh and every
+              tender moment, you've shown me what real love feels like.</p>
+            <p class="letter-line" data-delay="1000">You are my favourite person to talk to at 2am, my favourite reason
+              to smile, and honestly — you're the only one I'd ever choose to flirt with forever. 💕</p>
+            <p class="letter-line" data-delay="1250">On this birthday, I just want you to feel how endlessly loved you
+              are — not just by me, but by the universe that made you exactly as wonderful as you are.</p>
+            <p class="letter-line" data-delay="1500">Happy Birthday, Aradhya. May this year be as magical as you make
+              every single one of my days. 🌸</p>
+            <p class="letter-signature" data-delay="1800">Forever yours — Deep 💖</p>
+          </div>
+        </div>
+      </div>
+      <div class="section-deco-bottom"></div>
+    </section>
+
+    <!-- ==================== CHAT MOMENTS SECTION (NEW) ==================== -->
+    <section id="chatmoments" class="chat-section scroll-reveal-section">
+      <div class="chat-bg-glow"></div>
+      <div class="container">
+        <div class="section-label reveal-up">💬 Things You Said That I'll Never Forget</div>
+        <h2 class="section-title reveal-up">Your Words Changed Me</h2>
+        <p class="section-subtitle reveal-up">21,000+ messages. These are the ones that live in my heart forever.</p>
+        <div class="chat-bubbles-display">
+          <div class="chat-row chat-row-her reveal-card" data-delay="0">
+            <div class="chat-avatar">A</div>
+            <div class="chat-bubble bubble-her">
+              <span class="bubble-text">Yea love I'll only flirt with you 😌</span>
+              <span class="bubble-time">Just one of those beautiful moments</span>
+            </div>
+          </div>
+          <div class="chat-row chat-row-him reveal-card" data-delay="150">
+            <div class="chat-bubble bubble-him">
+              <span class="bubble-text">You have no idea how much that means to me 💕</span>
+              <span class="bubble-time">— Deep</span>
+            </div>
+          </div>
+          <div class="chat-row chat-row-her reveal-card" data-delay="300">
+            <div class="chat-avatar">A</div>
+            <div class="chat-bubble bubble-her">
+              <span class="bubble-text">I trust you 💖</span>
+              <span class="bubble-time">Two words that became my everything</span>
+            </div>
+          </div>
+          <div class="chat-row chat-row-her reveal-card" data-delay="450">
+            <div class="chat-avatar">A</div>
+            <div class="chat-bubble bubble-her">
+              <span class="bubble-text">And I know I'm enough ✨</span>
+              <span class="bubble-time">Yes, Aradhya. You always were.</span>
+            </div>
+          </div>
+          <div class="chat-row chat-row-her reveal-card" data-delay="600">
+            <div class="chat-avatar">A</div>
+            <div class="chat-bubble bubble-her">
+              <span class="bubble-text">U won't even talk to others 🥺</span>
+              <span class="bubble-time">Because none of them are you</span>
+            </div>
+          </div>
+          <div class="chat-row chat-row-him reveal-card" data-delay="750">
+            <div class="chat-bubble bubble-him">
+              <span class="bubble-text">Happy Birthday, my love. I wrote you a whole website. 🎂💖</span>
+              <span class="bubble-time">— Deep, today</span>
+            </div>
+          </div>
+        </div>
+        <div class="chat-stat reveal-up" data-delay="900">
+          <div class="chat-stat-number">21,216</div>
+          <div class="chat-stat-label">Messages. 21,216 little proof that you are my favourite person. 💌</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MEMORIES SECTION ==================== -->
+    <section id="memories" class="memories-section scroll-reveal-section">
+      <div class="container">
+        <div class="section-label reveal-up">📸 Our Memories</div>
+        <h2 class="section-title reveal-up">Moments I'll Keep Forever</h2>
+        <p class="section-subtitle reveal-up">Every chapter of us — a story I'd re-read a thousand times.</p>
+        <div class="memories-grid">
+          <div class="memory-card reveal-card" data-delay="0" style="--r:-3deg">
+            <div class="memory-img memory-img-1">
+              <div class="memory-overlay"><span class="memory-emoji">🌅</span></div>
+            </div>
+            <div class="memory-caption">The day our story began 🌸</div>
+            <div class="memory-pin"></div>
+          </div>
+          <div class="memory-card reveal-card" data-delay="150" style="--r:2deg">
+            <div class="memory-img memory-img-2">
+              <div class="memory-overlay"><span class="memory-emoji">💬</span></div>
+            </div>
+            <div class="memory-caption">Our first real conversation ✨</div>
+            <div class="memory-pin"></div>
+          </div>
+          <div class="memory-card reveal-card" data-delay="300" style="--r:-2deg">
+            <div class="memory-img memory-img-3">
+              <div class="memory-overlay"><span class="memory-emoji">💕</span></div>
+            </div>
+            <div class="memory-caption">When you said "I trust you" 💕</div>
+            <div class="memory-pin"></div>
+          </div>
+          <div class="memory-card reveal-card" data-delay="450" style="--r:3deg">
+            <div class="memory-img memory-img-4">
+              <div class="memory-overlay"><span class="memory-emoji">🌟</span></div>
+            </div>
+            <div class="memory-caption">Every late-night laugh 🌟</div>
+            <div class="memory-pin"></div>
+          </div>
+          <div class="memory-card reveal-card" data-delay="600" style="--r:-1deg">
+            <div class="memory-img memory-img-5">
+              <div class="memory-overlay"><span class="memory-emoji">🌺</span></div>
+            </div>
+            <div class="memory-caption">Just you, being you 🌺</div>
+            <div class="memory-pin"></div>
+          </div>
+          <div class="memory-card reveal-card" data-delay="750" style="--r:2.5deg">
+            <div class="memory-img memory-img-6">
+              <div class="memory-overlay"><span class="memory-emoji">💖</span></div>
+            </div>
+            <div class="memory-caption">Today — your birthday 💖</div>
+            <div class="memory-pin"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WHY I LOVE YOU SECTION ==================== -->
+    <section id="love" class="love-section scroll-reveal-section">
+      <div class="love-bg-glow"></div>
+      <div class="container">
+        <div class="section-label reveal-up">💕 From Deep's Heart, To Aradhya</div>
+        <h2 class="section-title reveal-up">Why I Love You</h2>
+        <p class="section-subtitle reveal-up">A thousand reasons, but here are just a few of the ones I think about
+          most…</p>
+        <div class="love-grid">
+          <div class="love-card reveal-card" data-delay="0">
+            <div class="love-card-icon">💬</div>
+            <div class="love-card-title">Your Words</div>
+            <div class="love-card-text">The way you say things — honest, warm, real. Every message from you makes my
+              whole day better.</div>
+          </div>
+          <div class="love-card reveal-card" data-delay="120">
+            <div class="love-card-icon">🦋</div>
+            <div class="love-card-title">Your Confidence</div>
+            <div class="love-card-text">"I know I'm enough." — That self-assurance you carry is one of the most
+              beautiful things about you.</div>
+          </div>
+          <div class="love-card reveal-card" data-delay="240">
+            <div class="love-card-icon">🌙</div>
+            <div class="love-card-title">Your Trust</div>
+            <div class="love-card-text">You gave me your trust — the most delicate and precious gift. I hold it with
+              both hands, forever.</div>
+          </div>
+          <div class="love-card reveal-card" data-delay="360">
+            <div class="love-card-icon">😄</div>
+            <div class="love-card-title">Your Energy</div>
+            <div class="love-card-text">You bring a warmth to every conversation that I've never felt with anyone else.
+            </div>
+          </div>
+          <div class="love-card reveal-card" data-delay="480">
+            <div class="love-card-icon">💝</div>
+            <div class="love-card-title">Your Loyalty</div>
+            <div class="love-card-text">You said you'd only flirt with me — and that kind of devotion means everything.
+              Everything.</div>
+          </div>
+          <div class="love-card reveal-card" data-delay="600">
+            <div class="love-card-icon">✨</div>
+            <div class="love-card-title">Just You, Aradhya</div>
+            <div class="love-card-text">Completely, authentically, perfectly you — that's the person I'm most in love
+              with.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TIMELINE SECTION ==================== -->
+    <section id="timeline" class="timeline-section scroll-reveal-section">
+      <div class="container">
+        <div class="section-label reveal-up">💫 Deep &amp; Aradhya</div>
+        <h2 class="section-title reveal-up">Our Beautiful Story</h2>
+        <div class="timeline">
+          <div class="timeline-item reveal-timeline" data-side="left" data-delay="0">
+            <div class="timeline-card">
+              <div class="timeline-icon">🌟</div>
+              <div class="timeline-content">
+                <h3>The Beginning</h3>
+                <p>Two people, one connection — the day our worlds collided and nothing was ever the same.</p>
+              </div>
+            </div>
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-item reveal-timeline" data-side="right" data-delay="200">
+            <div class="timeline-card">
+              <div class="timeline-icon">💬</div>
+              <div class="timeline-content">
+                <h3>21,216 Messages &amp; Counting</h3>
+                <p>Every message, every reply, every heart sent — proof that we never run out of things to say to each
+                  other.</p>
+              </div>
+            </div>
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-item reveal-timeline" data-side="left" data-delay="400">
+            <div class="timeline-card">
+              <div class="timeline-icon">💖</div>
+              <div class="timeline-content">
+                <h3>"I Trust You"</h3>
+                <p>The words that changed everything. You gave me the most precious gift a person can give.</p>
+              </div>
+            </div>
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-item reveal-timeline" data-side="right" data-delay="600">
+            <div class="timeline-card">
+              <div class="timeline-icon">🌈</div>
+              <div class="timeline-content">
+                <h3>Every Single Day</h3>
+                <p>Late nights, good mornings, random thoughts — you became the constant I didn't know I needed.</p>
+              </div>
+            </div>
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-item reveal-timeline" data-side="left" data-delay="800">
+            <div class="timeline-card timeline-today">
+              <div class="timeline-icon">🎂</div>
+              <div class="timeline-content">
+                <h3>Today — 3rd May 💖</h3>
+                <p>Your birthday. The day the universe decided to create someone who would make everything beautiful.
+                  Happy Birthday, Aradhya.</p>
+              </div>
+            </div>
+            <div class="timeline-dot timeline-dot-today"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GIFT SECTION ==================== -->
+    <section id="gift" class="gift-section scroll-reveal-section">
+      <div class="gift-bg"></div>
+      <div class="container">
+        <div class="section-label reveal-up">🎁 A Special Gift, Aradhya</div>
+        <h2 class="section-title reveal-up">Something From My Heart</h2>
+        <p class="section-subtitle reveal-up">Tap the gift to reveal your surprise…</p>
+        <div class="gift-box-wrapper reveal-up" id="giftWrapper">
+          <div class="gift-box" id="giftBox" onclick="openGift()">
+            <div class="gift-lid" id="giftLid">
+              <div class="gift-ribbon-h"></div>
+              <div class="gift-bow">
+                <div class="bow-left"></div>
+                <div class="bow-right"></div>
+                <div class="bow-center"></div>
+              </div>
+            </div>
+            <div class="gift-body">
+              <div class="gift-ribbon-v"></div>
+              <div class="gift-sparkles"></div>
+            </div>
+          </div>
+          <div class="gift-message" id="giftMessage">
+            <div class="gift-msg-inner">
+              <div class="gift-msg-icon">💖</div>
+              <h3>My Gift To You, Aradhya</h3>
+              <p>"My love for you is the greatest thing I have to give — unconditional, unwavering, and entirely yours.
+                You said you trust me. I promise to spend every day being someone worthy of that trust."</p>
+              <p class="gift-msg-sign">— Deep, with all his heart 🌹</p>
+            </div>
+          </div>
+        </div>
+        <div class="gift-confetti-zone" id="giftConfetti"></div>
+      </div>
+    </section>
+
+    <!-- ==================== CAKE SECTION ==================== -->
+    <section id="cake" class="cake-section scroll-reveal-section">
+      <div class="container">
+        <div class="section-label reveal-up">🎂 Make a Wish, Aradhya</div>
+        <h2 class="section-title reveal-up">Happy Birthday, My Love</h2>
+        <div class="cake-wrapper reveal-up">
+          <div class="cake-scene">
+            <div class="candles-row" id="candlesRow">
+              <div class="candle" data-lit="true">
+                <div class="candle-body"></div>
+                <div class="flame-wrap">
+                  <div class="flame"></div>
+                </div>
+              </div>
+              <div class="candle" data-lit="true">
+                <div class="candle-body"></div>
+                <div class="flame-wrap">
+                  <div class="flame"></div>
+                </div>
+              </div>
+              <div class="candle" data-lit="true">
+                <div class="candle-body"></div>
+                <div class="flame-wrap">
+                  <div class="flame"></div>
+                </div>
+              </div>
+              <div class="candle" data-lit="true">
+                <div class="candle-body"></div>
+                <div class="flame-wrap">
+                  <div class="flame"></div>
+                </div>
+              </div>
+              <div class="candle" data-lit="true">
+                <div class="candle-body"></div>
+                <div class="flame-wrap">
+                  <div class="flame"></div>
+                </div>
+              </div>
+            </div>
+            <div class="cake-tier tier-1">
+              <div class="cake-top">
+                <div class="frosting-top"></div>
+                <div class="drip drip-1"></div>
+                <div class="drip drip-2"></div>
+                <div class="drip drip-3"></div>
+              </div>
+              <div class="cake-side"><span class="cake-deco">🌸</span><span class="cake-deco">💕</span><span
+                  class="cake-deco">🌸</span></div>
+            </div>
+            <div class="cake-tier tier-2">
+              <div class="cake-top"></div>
+              <div class="cake-side"><span class="cake-deco">✨</span><span class="cake-deco">💖</span><span
+                  class="cake-deco">✨</span></div>
+            </div>
+            <div class="cake-tier tier-3">
+              <div class="cake-top"></div>
+              <div class="cake-side"><span class="cake-deco">🌹</span><span class="cake-deco">💫</span><span
+                  class="cake-deco">🌹</span></div>
+            </div>
+            <div class="cake-plate"></div>
+          </div>
+          <button class="blow-btn" id="blowBtn" onclick="blowCandles()">
+            <span>💨 Blow the Candles</span>
+          </button>
+          <div class="wish-reveal" id="wishReveal">
+            <div class="wish-text">
+              ✨ <em>"May every dream in your beautiful heart come true, Aradhya. May this year bring you every ounce of
+                joy, love, and magic you so deeply deserve. Deep will always be here — cheering for you, loving you, and
+                trusting you right back."</em> ✨
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WISHES SECTION ==================== -->
+    <section id="wishes" class="wishes-section scroll-reveal-section">
+      <div class="container">
+        <div class="section-label reveal-up">🌟 Birthday Wishes For Aradhya</div>
+        <h2 class="section-title reveal-up">All My Wishes For You</h2>
+        <div class="wishes-grid">
+          <div class="wish-card reveal-card" data-delay="0">
+            <div class="wish-icon">🌺</div>
+            <p>"May your day be as radiant, warm, and beautiful as you make every single one of mine."</p>
+          </div>
+          <div class="wish-card reveal-card" data-delay="150">
+            <div class="wish-icon">💪</div>
+            <p>"May you always carry that confidence — because you ARE enough. More than enough. Always."</p>
+          </div>
+          <div class="wish-card reveal-card" data-delay="300">
+            <div class="wish-icon">💜</div>
+            <p>"May the trust you give so beautifully always be returned to you a hundredfold."</p>
+          </div>
+          <div class="wish-card reveal-card" data-delay="450">
+            <div class="wish-icon">🌙</div>
+            <p>"May this year hold a thousand moments that make you smile that smile I love so much."</p>
+          </div>
+          <div class="wish-card reveal-card" data-delay="600">
+            <div class="wish-icon">🌟</div>
+            <p>"May every morning feel like an adventure and every night end with you knowing you are deeply loved."</p>
+          </div>
+          <div class="wish-card reveal-card" data-delay="750">
+            <div class="wish-icon">💖</div>
+            <p>"From Deep — may you always feel as loved as you make me feel, every single day, Aradhya. 💕"</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FINAL SECTION ==================== -->
+    <section id="finale" class="finale-section scroll-reveal-section">
+      <canvas id="fireworksCanvas"></canvas>
+      <div class="finale-rain" id="finaleRain"></div>
+      <div class="container">
+        <div class="finale-content">
+          <div class="finale-emoji reveal-up">💖</div>
+          <h2 class="finale-title reveal-up">Happy Birthday</h2>
+          <h3 class="finale-subtitle reveal-up">Aradhya — The Girl Who Owns My Heart</h3>
+          <p class="finale-message reveal-up">
+            "I love you more than 21,216 messages could ever express. More than the stars, more than any words I know.
+            You told me you trust me — and I promise, with everything I have, to always deserve that. You are my
+            greatest joy, my deepest love, my forever. Happy Birthday, Aradhya. Here's to you — always and always."
+          </p>
+          <div class="finale-signature reveal-up">Forever Yours, Deep. 💖</div>
+          <div class="finale-actions reveal-up">
+            <button class="btn-primary glow-btn" onclick="replaySurprise()">
+              <span>🎇 Replay Surprise</span>
+            </button>
+            <button class="btn-ghost" onclick="celebrateNow()">
+              <span>🎉 Celebrate Again</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-hearts">
+        <span>💖</span><span>🌹</span><span>💕</span><span>✨</span><span>💖</span>
+      </div>
+      <p>Made with every ounce of love by Deep, just for Aradhya. 🌹</p>
+    </footer>
+
+  </div><!-- end #mainSite -->
+
+  <!-- CONFETTI OVERLAY -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
